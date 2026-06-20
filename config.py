@@ -20,7 +20,7 @@ class ModelConfig:
     ema_periods: List[int] = field(default_factory=lambda: [21, 55])
     rsi_period: int = 14
     fibonacci_ratios: List[float] = field(
-        default_factory=lambda: [0.0, 0.236, 0.382, 0.5, 0.618, 0.764, 1.0, 1.618, 2.618]
+        default_factory=lambda: [0.0, 0.236, 0.382, 0.5, 0.618, 0.764, 1.0]
     )
     fibonacci_window: int = 120  # Lookback window for Fibonacci Min/Max levels (e.g., 5 days/120 hours)
     
@@ -42,18 +42,24 @@ class ModelConfig:
     best_model_path: str = "outputs/best_model.keras"
     metrics_csv_path: str = "outputs/evaluation_metrics.csv"
     metrics_png_path: str = "outputs/evaluation_metrics.png"
+    comparison_metrics_csv_path: str = "outputs/comparison_metrics.csv"
+    comparison_metrics_png_path: str = "outputs/comparison_metrics.png"
+    comparison_pred_png_path: str = "outputs/comparison_pred.png"
     
-    # PSO (Particle Swarm Optimization) Placeholders for Future Implementation
-    pso_enabled: bool = False
-    pso_num_particles: int = 10
+    # Metaheuristic Optimization Configuration
+    opt_epochs: int = 5  # Number of epochs for fitness evaluation
+    
+    # PSO (Particle Swarm Optimization) Configuration
+    pso_enabled: bool = True
+    pso_num_particles: int = 5
     pso_max_iter: int = 15
     pso_c1: float = 1.5
     pso_c2: float = 1.5
     pso_w: float = 0.5
     
-    # DE (Differential Evolution) Placeholders for Future Implementation
-    de_enabled: bool = False
-    de_pop_size: int = 10
+    # DE (Differential Evolution) Configuration
+    de_enabled: bool = True
+    de_pop_size: int = 5
     de_max_iter: int = 15
     de_cr: float = 0.9
     de_f: float = 0.8
