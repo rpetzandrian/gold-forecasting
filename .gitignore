@@ -1,0 +1,28 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Data Cache (ignore downloaded large dataset)
+data/*
+
+# Model training outputs
+outputs/*
+
+# macOS system files
+.DS_Store
+
+# IDE configuration
+.vscode/
+.idea/
+
+*.pdf
+agents.md
